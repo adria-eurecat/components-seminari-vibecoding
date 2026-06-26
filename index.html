@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding: Guia de Components</title>
+    <!-- Afegim un Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+    <!-- Utilitzem Tailwind per estilitzar ràpidament sense CSS extern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Estils personalitzats mínims per animacions específiques */
+        .toast-enter { animation: slideIn 0.3s ease-out forwards; }
+        .toast-exit { animation: slideOut 0.3s ease-in forwards; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+        
+        /* Ocultar barra de desplaçament però permetre scroll */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans h-screen flex overflow-hidden">
+
+    <!-- 1. BARRA LATERAL (Sidebar) - Exemple pràctic de l'estructura -->
+    <aside class="w-64 bg-slate-900 text-white flex flex-col transition-all duration-300 z-20 shadow-xl hidden md:flex">
+        <div class="p-6 border-b border-slate-800">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                <i class="fa-solid fa-code text-blue-400"></i> Vibe Components
+            </h1>
+            <p class="text-xs text-slate-400 mt-2">Laboratori interactiu</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 px-3">
+                <li><a href="#" onclick="showSection('estructura', this)" class="nav-link block px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-500 transition-colors"><i class="fa-solid fa-layer-group w-6"></i> 1. Estructura</a></li>
+                <li><a href="#" onclick="showSection('estil', this)" class="nav-link block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"><i class="fa-solid fa-palette w-6"></i> 2. Estètica</a></li>
+                <li><a href="#" onclick="showSection('comportament', this)" class="nav-link block px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"><i class="fa-solid fa-bolt w-6"></i> 3. Interacció</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- CONTINGUT PRINCIPAL -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+        
+        <!-- Header Mòbil -->
+        <header class="bg-white shadow-sm p-4 md:hidden flex justify-between items-center z-10">
+            <h1 class="font-bold text-lg">Vibe Components</h1>
+            <button class="p-2 text-gray-600"><i class="fa-solid fa-bars"></i></button>
+        </header>
+
+        <!-- Àrea de contingut desplaçable -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8 no-scrollbar pb-24">
+            
+            <!-- SECCIÓ 1: ESTRUCTURA -->
+            <section id="estructura" class="section-content animate-fade-in">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">Blocs de Construcció (HTML)</h2>
+                    <p class="text-gray-600 mt-2">Els maons fonamentals de la interfície. Interactua amb cadascun d'ells.</p>
+                    
+                    <!-- Code Snippet -->
+                    <div class="mt-4 bg-slate-900 rounded-lg p-4 shadow-inner overflow-x-auto max-w-3xl">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="text-xs text-slate-400 font-mono ml-2">estructura.html</span>
+                        </div>
+                        <pre class="text-sm font-mono text-blue-300"><code><span class="text-pink-400">&lt;div</span> <span class="text-green-300">class</span>=<span class="text-yellow-300">"targeta"</span><span class="text-pink-400">&gt;</span>
+  <span class="text-pink-400">&lt;h3&gt;</span>Títol de la targeta<span class="text-pink-400">&lt;/h3&gt;</span>
+  <span class="text-pink-400">&lt;p&gt;</span>Això és el contingut de l'element.<span class="text-pink-400">&lt;/p&gt;</span>
+<span class="text-pink-400">&lt;/div&gt;</span></code></pre>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Component: Targeta -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[240px]">
+                            <div class="bg-white p-5 rounded-lg shadow-md w-64 hover:shadow-lg transition-shadow border border-gray-100">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-user-injured"></i></div>
+                                    <div><h4 class="font-bold">Anna Pou</h4><p class="text-xs text-gray-500">ID: #4920</p></div>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div><p class="text-xs text-gray-500">Freqüència</p><p class="text-lg font-bold text-green-600">72 bpm</p></div>
+                                    <span class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">Estable</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-regular fa-square mr-2"></i>Card</h3>
+                            <p class="text-sm text-gray-600 mt-2">Contenidor delimitat que agrupa informació. Ideal per mostrar dades clau d'un sol cop d'ull de manera clara.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Toggle & Badges -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex flex-col items-center justify-center gap-6 min-h-[240px]">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-medium">Mode Notificacions</span>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                </label>
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-red-700">Crític</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">Revisió</span>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700">Inactiu</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-toggle-on mr-2"></i>Toggle & Badges</h3>
+                            <p class="text-sm text-gray-600 mt-2">El <strong>Toggle</strong> activa o desactiva una opció immediatament. Els <strong>Badges</strong> són etiquetes visuals per indicar estats ràpidament.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Tabs -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 min-h-[240px]">
+                            <div class="bg-white border border-gray-200 rounded-lg overflow-hidden h-full">
+                                <div class="flex border-b border-gray-200 bg-gray-50">
+                                    <button onclick="switchTab('tab1')" id="btn-tab1" class="flex-1 py-2 text-sm font-medium border-b-2 border-blue-600 text-blue-600 bg-white">Historial</button>
+                                    <button onclick="switchTab('tab2')" id="btn-tab2" class="flex-1 py-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700">Tractament</button>
+                                </div>
+                                <div class="p-4">
+                                    <div id="tab1" class="text-sm text-gray-600">📄 Llista de visites anteriors i diagnòstics previs del pacient seleccionat.</div>
+                                    <div id="tab2" class="text-sm text-gray-600 hidden">💊 Metformina 850mg c/12h. <br>⚠️ Possibles interaccions.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-folder mr-2"></i>Tabs</h3>
+                            <p class="text-sm text-gray-600 mt-2">Navegació horitzontal per canviar de vista dins de la mateixa pantalla, organitzant la informació sense allargar la pàgina.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Modal & Toast -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex flex-col items-center justify-center gap-4 min-h-[240px]">
+                            <button onclick="openModal()" class="px-4 py-2 bg-slate-800 text-white rounded shadow hover:bg-slate-700 transition">Obrir Modal (Pop-up)</button>
+                            <button onclick="showToast()" class="px-4 py-2 border border-slate-300 bg-white text-slate-700 rounded shadow-sm hover:bg-slate-50 transition">Llençar Alerta (Toast)</button>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-regular fa-window-restore mr-2"></i>Modal & Toast</h3>
+                            <p class="text-sm text-gray-600 mt-2">El <strong>Modal</strong> és una finestra superposada que bloqueja i requereix acció. El <strong>Toast</strong> és una alerta breu i passatgera (ex: "Guardat correctament").</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Formularis -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[240px]">
+                            <form class="w-full max-w-sm bg-white p-4 rounded shadow-sm border border-gray-200" onsubmit="event.preventDefault(); showToast()">
+                                <div class="mb-4">
+                                    <label class="block text-gray-700 text-xs font-bold mb-2" for="username">Nom d'usuari</label>
+                                    <input class="appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" id="username" type="text" placeholder="Joan Petit">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-gray-700 text-xs font-bold mb-2" for="role">Rol</label>
+                                    <select class="block appearance-none w-full bg-white border border-gray-300 text-gray-700 py-2 px-3 rounded leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm" id="role">
+                                        <option>Administrador</option>
+                                        <option>Usuari</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-sm focus:outline-none focus:shadow-outline transition" type="submit">Enviar</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-keyboard mr-2"></i>Forms</h3>
+                            <p class="text-sm text-gray-600 mt-2">Conjunt de camps d'entrada de text, selectors i botons per permetre a l'usuari introduir i enviar informació.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Taules -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[240px]">
+                            <div class="w-full bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                                <table class="min-w-full text-left text-sm whitespace-nowrap">
+                                    <thead class="bg-gray-100 border-b border-gray-200">
+                                        <tr>
+                                            <th scope="col" class="px-4 py-3 font-medium text-gray-900">ID</th>
+                                            <th scope="col" class="px-4 py-3 font-medium text-gray-900">Nom</th>
+                                            <th scope="col" class="px-4 py-3 font-medium text-gray-900">Estat</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-200">
+                                        <tr class="hover:bg-gray-50 transition">
+                                            <td class="px-4 py-3 text-gray-600">001</td>
+                                            <td class="px-4 py-3 text-gray-900 font-medium">Marc</td>
+                                            <td class="px-4 py-3"><span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-medium">Actiu</span></td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 transition">
+                                            <td class="px-4 py-3 text-gray-600">002</td>
+                                            <td class="px-4 py-3 text-gray-900 font-medium">Laura</td>
+                                            <td class="px-4 py-3"><span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs font-medium">Inactiu</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-table mr-2"></i>Tables</h3>
+                            <p class="text-sm text-gray-600 mt-2">Graella estructurada en files i columnes. Excel·lent per mostrar grans quantitats de dades comparables i llistats exhaustius.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Drawer -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[240px] relative overflow-hidden">
+                            <button onclick="toggleSidePanel()" class="px-4 py-2 bg-indigo-600 text-white rounded shadow hover:bg-indigo-700 transition z-10 text-sm font-medium">Obrir Panell Lateral</button>
+                            
+                            <!-- El Drawer -->
+                            <div id="demo-drawer" class="absolute top-0 right-0 h-full w-48 bg-white shadow-xl transform translate-x-full transition-transform duration-300 z-20 border-l border-gray-200 flex flex-col">
+                                <div class="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+                                    <h4 class="font-bold text-sm text-gray-800">Opcions</h4>
+                                    <button onclick="toggleSidePanel()" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-times"></i></button>
+                                </div>
+                                <div class="p-4 text-xs text-gray-600 flex-1">
+                                    Contingut extra que apareix des del lateral sense fer perdre el context principal de la pàgina.
+                                </div>
+                            </div>
+                            <!-- Overlay Drawer -->
+                            <div id="demo-drawer-overlay" onclick="toggleSidePanel()" class="absolute inset-0 bg-slate-900/20 opacity-0 pointer-events-none transition-opacity duration-300 z-10"></div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-columns mr-2"></i>Drawer / Side Panel</h3>
+                            <p class="text-sm text-gray-600 mt-2">Panell amagat que llisca des d'un lateral. S'utilitza per a menús de navegació secundaris o filtres detallats sense perdre context.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Dropdown -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[240px]">
+                            <div class="relative inline-block text-left">
+                                <div>
+                                    <button type="button" onclick="document.getElementById('demo-dropdown').classList.toggle('hidden')" class="inline-flex justify-center w-full rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none">
+                                        Accions <i class="fa-solid fa-chevron-down ml-2 mt-1"></i>
+                                    </button>
+                                </div>
+                                <div id="demo-dropdown" class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden z-10">
+                                    <div class="py-1">
+                                        <a href="#" class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"><i class="fa-solid fa-pencil mr-2 text-gray-400"></i>Editar</a>
+                                        <a href="#" class="text-gray-700 block px-4 py-2 text-sm hover:bg-gray-100"><i class="fa-solid fa-share mr-2 text-gray-400"></i>Compartir</a>
+                                        <a href="#" class="text-red-600 block px-4 py-2 text-sm hover:bg-red-50"><i class="fa-solid fa-trash mr-2 text-red-400"></i>Eliminar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-caret-down mr-2"></i>Dropdown</h3>
+                            <p class="text-sm text-gray-600 mt-2">Menú desplegable que oculta opcions secundàries per estalviar espai. S'activa en fer clic i es plega automàticament.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Favicon -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[240px]">
+                            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden w-72">
+                                <div class="bg-gray-100 border-b border-gray-200 px-3 py-2 flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                </div>
+                                <div class="flex items-center gap-3 px-4 py-3 bg-white">
+                                    <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-lg shadow-sm">✨</div>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold text-gray-800 truncate">Vibe Coding</p>
+                                        <p class="text-xs text-gray-500 truncate">Pestanya del navegador</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-star mr-2"></i>Favicon</h3>
+                            <p class="text-sm text-gray-600 mt-2">Icona petita que identifica una web a la pestanya del navegador, als marcadors i a l'historial. Forma part de la identitat visual de la pàgina i ajuda l'usuari a reconèixer-la ràpidament.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓ 2: ESTIL -->
+            <section id="estil" class="section-content hidden animate-fade-in">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">Estètica i Maquetació (CSS)</h2>
+                    <p class="text-gray-600 mt-2">Classes de Tailwind per pintar, posicionar i embellir l'aplicació web.</p>
+                    
+                    <!-- Code Snippet -->
+                    <div class="mt-4 bg-slate-900 rounded-lg p-4 shadow-inner overflow-x-auto max-w-3xl">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="text-xs text-slate-400 font-mono ml-2">estils.css</span>
+                        </div>
+                        <pre class="text-sm font-mono text-blue-300"><code><span class="text-pink-400">.targeta</span> {
+  <span class="text-green-300">background-color</span>: <span class="text-yellow-300">white</span>;
+  <span class="text-green-300">border-radius</span>: <span class="text-yellow-300">0.5rem</span>;
+  <span class="text-green-300">box-shadow</span>: <span class="text-yellow-300">0 4px 6px rgba(0,0,0,0.1)</span>;
+  <span class="text-green-300">padding</span>: <span class="text-yellow-300">1.5rem</span>;
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- Marge vs Padding -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex flex-col items-center justify-center min-h-[280px]">
+                            <!-- Demo Visual interactiu molt clar -->
+                            <div class="w-full h-40 bg-gray-200 border border-gray-300 rounded flex items-center justify-center relative overflow-hidden" id="box-container">
+                                <span class="absolute top-2 left-2 text-[10px] text-gray-500 font-bold uppercase">Contenidor</span>
+                                
+                                <div id="demo-box" class="bg-green-100 border-2 border-green-500 transition-all duration-100 flex items-center justify-center relative" style="padding: 16px; margin: 8px;">
+                                    <span class="absolute top-0 left-1 text-[10px] text-green-700 font-bold">Padding</span>
+                                    <div class="bg-blue-500 text-white font-bold text-sm px-4 py-2 rounded shadow">
+                                        Element
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-300 text-slate-600 font-bold text-xs p-2 rounded shadow-sm transition-all duration-100" id="sibling-box">
+                                    Veí
+                                </div>
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="w-full mt-6 space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <label class="text-sm text-gray-600 w-20">Padding:</label>
+                                    <input type="range" min="0" max="40" value="16" class="flex-1" oninput="document.getElementById('demo-box').style.padding = this.value + 'px'">
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <label class="text-sm text-gray-600 w-20">Margin:</label>
+                                    <input type="range" min="0" max="40" value="8" class="flex-1" oninput="document.getElementById('demo-box').style.margin = this.value + 'px'">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-expand mr-2"></i>Margin & Padding</h3>
+                            <p class="text-sm text-gray-600 mt-2"><strong>Padding</strong> és l'espai interior (engreixa l'element). <strong>Margin</strong> és l'espai exterior (empeny els elements veïns com la capsa grisa).</p>
+                        </div>
+                    </div>
+
+                    <!-- Z-Index (Jerarquia) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[280px] relative">
+                            <div class="relative w-48 h-48">
+                                <div onclick="bringToFront(this)" class="z-card absolute top-0 left-0 w-32 h-32 bg-blue-500 rounded-lg shadow-lg flex items-center justify-center text-white font-bold cursor-pointer transition-transform hover:scale-105 border-2 border-white" style="z-index: 10;">1</div>
+                                <div onclick="bringToFront(this)" class="z-card absolute top-8 left-8 w-32 h-32 bg-purple-500 rounded-lg shadow-lg flex items-center justify-center text-white font-bold cursor-pointer transition-transform hover:scale-105 border-2 border-white" style="z-index: 20;">2</div>
+                                <div onclick="bringToFront(this)" class="z-card absolute top-16 left-16 w-32 h-32 bg-orange-500 rounded-lg shadow-lg flex items-center justify-center text-white font-bold cursor-pointer transition-transform hover:scale-105 border-2 border-white" style="z-index: 30;">3</div>
+                            </div>
+                            <p class="absolute bottom-4 text-xs text-gray-500">Clica una carta per portar-la al front</p>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-layer-group mr-2"></i>Z-Index (Stacking Order)</h3>
+                            <p class="text-sm text-gray-600 mt-2">Controla la profunditat dels elements. Un valor més alt fa que l'element es posicioni per sobre dels altres, creant capes visuals.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Animacions -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[280px] gap-8">
+                            <div class="flex flex-col items-center gap-3 group cursor-pointer">
+                                <div class="w-16 h-16 bg-pink-500 rounded-lg flex items-center justify-center text-white text-2xl transition-all duration-500 group-hover:rotate-180 group-hover:rounded-full group-hover:bg-purple-500 shadow-md">
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="text-xs text-gray-500 font-medium">Passa'm el ratolí</span>
+                            </div>
+
+                            <div class="flex flex-col items-center gap-3">
+                                <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl animate-bounce shadow-md">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </div>
+                                <span class="text-xs text-gray-500 font-medium">Animació contínua</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Animations & Transitions</h3>
+                            <p class="text-sm text-gray-600 mt-2">Aporten fluïdesa i dinamisme. Les <strong>transicions</strong> suavitzen els canvis d'estat i les <strong>animacions</strong> guien l'atenció de l'usuari.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Tipografia i Jerarquia -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[280px]">
+                            <div class="bg-white p-5 rounded border border-gray-200 shadow-sm w-full max-w-xs text-left">
+                                <p class="text-[10px] text-indigo-600 font-bold uppercase tracking-widest mb-1">Categoria</p>
+                                <h1 class="text-2xl font-black text-gray-900 leading-tight mb-1">Títol Principal</h1>
+                                <h2 class="text-sm font-semibold text-gray-700 mb-3">Subtítol secundari</h2>
+                                <p class="text-xs text-gray-500 leading-relaxed">Això és un text de paràgraf regular. Fixa't com el contrast de grandària, pes i color guia automàticament la lectura.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-font mr-2"></i>Typography & Hierarchy</h3>
+                            <p class="text-sm text-gray-600 mt-2">L'art de fer que el text sigui llegible i atractiu. S'aconsegueix jugant amb la mida, el pes, l'espaiat i el color per guiar l'ull humà.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Efecte Vidre (Glassmorphism) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[280px] relative overflow-hidden bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center">
+                            <div class="absolute inset-0 bg-blue-900/30 mix-blend-multiply"></div>
+                            
+                            <!-- Glass Card -->
+                            <div class="relative z-10 w-4/5 p-6 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 shadow-2xl text-center">
+                                <h4 class="text-xl font-bold text-white mb-2 drop-shadow-md">Efecte Vidre</h4>
+                                <p class="text-xs text-white/90 drop-shadow-sm">Permet veure l'element del fons desenfocat. Aporta un toc d'extrema modernitat.</p>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-droplet mr-2"></i>Glassmorphism</h3>
+                            <p class="text-sm text-gray-600 mt-2">S'utilitza una capa translúcida amb <strong>desenfocament (blur)</strong>. És l'efecte predominant avui en dia a iOS, macOS i les webs més estètiques.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Ombres i Volum -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 border-b border-gray-100 flex flex-col items-center justify-center min-h-[280px] gap-6 bg-gray-100">
+                            <div class="flex gap-4">
+                                <div class="w-14 h-14 bg-white rounded-lg flex items-center justify-center text-[10px] font-bold text-gray-400">Pla</div>
+                                <div class="w-14 h-14 bg-white rounded-lg shadow flex items-center justify-center text-[10px] font-bold text-gray-500">Suau</div>
+                                <div class="w-14 h-14 bg-white rounded-lg shadow-lg flex items-center justify-center text-[10px] font-bold text-gray-600">Mitjà</div>
+                                <div class="w-14 h-14 bg-white rounded-lg shadow-2xl flex items-center justify-center text-[10px] font-bold text-gray-800">Gran</div>
+                            </div>
+                            <div class="w-full max-w-[180px] h-10 bg-white rounded-full shadow-[inset_0_-3px_4px_rgba(0,0,0,0.1)] border-b border-gray-200 flex items-center justify-center font-bold text-xs text-gray-500 cursor-pointer hover:shadow-[inset_0_-1px_2px_rgba(0,0,0,0.1)] hover:translate-y-[2px] transition-all">
+                                Botó amb Volum
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-cloud mr-2"></i>Shadows & Depth</h3>
+                            <p class="text-sm text-gray-600 mt-2">Simulen fonts de llum per indicar quins elements estan per sobre d'altres o són interactius. Una bona ombra sempre ha de ser molt suau, mai dura.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓ 3: COMPORTAMENT -->
+            <section id="comportament" class="section-content hidden animate-fade-in">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900">Interacció i Dinamisme (JS)</h2>
+                    <p class="text-gray-600 mt-2">La intel·ligència darrere dels components que fan l'aplicació viva i reactiva.</p>
+                    
+                    <!-- Code Snippet -->
+                    <div class="mt-4 bg-slate-900 rounded-lg p-4 shadow-inner overflow-x-auto max-w-3xl">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="text-xs text-slate-400 font-mono ml-2">interaccio.js</span>
+                        </div>
+                        <pre class="text-sm font-mono text-blue-300"><code><span class="text-pink-400">function</span> <span class="text-green-300">mostrarAlerta</span>() {
+  <span class="text-blue-400">const</span> targeta = <span class="text-pink-400">document</span>.<span class="text-blue-400">getElementById</span>(<span class="text-yellow-300">'mi-targeta'</span>);
+  targeta.<span class="text-pink-400">classList</span>.<span class="text-blue-400">toggle</span>(<span class="text-yellow-300">'ocult'</span>);
+  <span class="text-blue-400">console</span>.<span class="text-pink-400">log</span>(<span class="text-yellow-300">"Estat actualitzat!"</span>);
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    
+                    <!-- State (Estat reactiu) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex flex-col justify-center min-h-[260px] gap-6">
+                            <div class="bg-white p-4 rounded border border-blue-200">
+                                <label class="block text-xs font-bold text-gray-600 mb-1">Cerca de pacient (Input):</label>
+                                <input type="text" id="state-input" class="w-full border border-gray-300 rounded p-2 text-sm focus:outline-none focus:border-blue-500" placeholder="Escriu un nom..." oninput="updateState(this.value)">
+                            </div>
+                            
+                            <div class="bg-blue-900 text-white p-4 rounded shadow-inner relative overflow-hidden">
+                                <i class="fa-solid fa-database absolute right-[-10px] top-[-10px] text-5xl text-blue-800 opacity-50"></i>
+                                <span class="text-xs text-blue-300 uppercase tracking-wider font-bold">Estat Global</span>
+                                <div class="mt-2 font-mono text-sm">
+                                    { "pacientActiu": "<span id="state-output" class="text-yellow-300"></span>" }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-sync mr-2"></i>State Management</h3>
+                            <p class="text-sm text-gray-600 mt-2">És la "memòria" de la interfície. En canviar una dada en un lloc, tots els elements que en depenen s'actualitzen automàticament i en temps real.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pan & Zoom i Tooltip -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[260px] relative overflow-hidden" id="pan-container">
+                            
+                            <!-- Tooltip Demo -->
+                            <div class="absolute top-4 right-4 z-10 group cursor-help">
+                                <div class="w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center shadow"><i class="fa-solid fa-info"></i></div>
+                                <div class="absolute right-0 top-10 w-48 bg-gray-900 text-white text-xs p-2 rounded shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                                    <strong>Tooltip:</strong> Missatge informatiu extra en passar-hi per sobre.
+                                </div>
+                            </div>
+
+                            <!-- Pan Viewport -->
+                            <div class="w-full h-full bg-slate-200 border border-slate-300 rounded overflow-hidden relative" id="pan-viewport">
+                                <!-- Element que es desplaça i fa zoom -->
+                                <div id="pan-element" class="absolute w-[400px] h-[400px] bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] bg-blue-100 transition-transform duration-200 flex items-center justify-center shadow-inner" style="top: -70px; left: -70px; transform: scale(1);">
+                                    <div class="bg-white p-3 rounded shadow border border-blue-300 text-center">
+                                        <i class="fa-solid fa-map-location-dot text-blue-600 text-2xl mb-1"></i>
+                                        <p class="text-xs font-bold mt-1">Mapa interactiu</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Controls Pan/Zoom -->
+                            <div class="absolute bottom-4 flex gap-2 bg-white p-1 rounded-lg shadow-md border border-gray-200 z-10">
+                                <button onclick="modZoom(0.2)" class="w-8 h-8 rounded hover:bg-gray-100" title="Zoom In"><i class="fa-solid fa-plus"></i></button>
+                                <button onclick="modZoom(-0.2)" class="w-8 h-8 rounded hover:bg-gray-100" title="Zoom Out"><i class="fa-solid fa-minus"></i></button>
+                                <div class="w-px bg-gray-300 my-1"></div>
+                                <button onclick="modPan(0, 30)" class="w-8 h-8 rounded hover:bg-gray-100"><i class="fa-solid fa-arrow-up"></i></button>
+                                <button onclick="modPan(0, -30)" class="w-8 h-8 rounded hover:bg-gray-100"><i class="fa-solid fa-arrow-down"></i></button>
+                                <button onclick="modPan(30, 0)" class="w-8 h-8 rounded hover:bg-gray-100"><i class="fa-solid fa-arrow-left"></i></button>
+                                <button onclick="modPan(-30, 0)" class="w-8 h-8 rounded hover:bg-gray-100"><i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-magnifying-glass-plus mr-2"></i>Pan, Zoom & Tooltip</h3>
+                            <p class="text-sm text-gray-600 mt-2">El <strong>Pan & Zoom</strong> permeten navegar per llenços enormes (mapes, grafs). El <strong>Tooltip</strong> amaga explicacions extra sense embrutar la interfície.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Cursor FX (Mouse Interaction) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-center justify-center min-h-[260px] relative overflow-hidden">
+                            <div id="mouse-grid" class="absolute inset-0 bg-slate-900 cursor-crosshair" onmousemove="handleMouseGrid(event)" onmouseleave="resetMouseGrid()">
+                                <!-- Els punts s'injecten via JS -->
+                            </div>
+                            <div class="pointer-events-none z-10 bg-black/50 text-white px-3 py-1 rounded-full text-xs backdrop-blur-sm border border-white/20 shadow-lg">
+                                <i class="fa-solid fa-computer-mouse mr-2"></i>Mou el ratolí per sobre
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-satellite-dish mr-2"></i>Cursor FX (Mouse Interaction)</h3>
+                            <p class="text-sm text-gray-600 mt-2">Reacció a la posició del ratolí en temps real. Els punts propers s'aparten i s'il·luminen. Molt útil per a fons interactius o feedback de proximitat.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Drag and Drop -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex items-start justify-center min-h-[260px] gap-6">
+                            
+                            <div class="w-32 bg-gray-200 p-3 rounded-lg border border-gray-300 flex flex-col gap-2 min-h-[150px]" id="dropzone1" ondragover="allowDrop(event)" ondrop="drop(event)">
+                                <h4 class="text-xs font-bold text-gray-500 text-center uppercase tracking-wide mb-2">Zona A</h4>
+                                <div class="bg-white p-2 text-sm shadow-sm border border-gray-300 rounded cursor-move text-center font-medium hover:bg-blue-50 transition" draggable="true" ondragstart="drag(event)" id="drag1">
+                                    <i class="fa-solid fa-grip-vertical mr-2 text-gray-400"></i>Ítem 1
+                                </div>
+                                <div class="bg-white p-2 text-sm shadow-sm border border-gray-300 rounded cursor-move text-center font-medium hover:bg-blue-50 transition" draggable="true" ondragstart="drag(event)" id="drag2">
+                                    <i class="fa-solid fa-grip-vertical mr-2 text-gray-400"></i>Ítem 2
+                                </div>
+                            </div>
+
+                            <div class="w-32 bg-blue-50 p-3 rounded-lg border-2 border-blue-200 border-dashed flex flex-col gap-2 min-h-[150px]" id="dropzone2" ondragover="allowDrop(event)" ondrop="drop(event)">
+                                <h4 class="text-xs font-bold text-blue-400 text-center uppercase tracking-wide mb-2">Zona B</h4>
+                            </div>
+
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-hand-pointer mr-2"></i>Drag & Drop</h3>
+                            <p class="text-sm text-gray-600 mt-2">Permet agafar i moure elements d'una àrea a una altra. Extremadament útil i intuïtiu per reordenar llistes o moure fitxers a carpetes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Component: Canvas -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
+                        <div class="p-6 bg-slate-50 border-b border-gray-100 flex flex-col items-center justify-center min-h-[260px]">
+                            <canvas id="myCanvas" width="280" height="130" class="bg-white border-2 border-gray-300 rounded-lg shadow-inner cursor-crosshair touch-none"></canvas>
+                            <div class="flex gap-2 mt-4 items-center">
+                                <button onclick="clearCanvas()" class="text-xs font-bold px-4 py-2 bg-slate-200 hover:bg-slate-300 text-gray-700 rounded transition shadow-sm">Netejar</button>
+                                <span class="text-xs text-gray-500 flex items-center ml-2"><i class="fa-solid fa-arrow-left mr-2"></i>Dibuixa a sobre!</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-paintbrush mr-2"></i>Canvas</h3>
+                            <p class="text-sm text-gray-600 mt-2">Àrea interactiva on es poden dibuixar gràfics, línies o formes en temps real mitjançant codi. Ideal per a signatures digitals, pissarres o jocs.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ESTRUCTURA MODAL (Ocult per defecte) -->
+    <div id="demo-modal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 transform scale-95 transition-transform duration-300" id="modal-content">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
+                <h3 class="text-lg font-bold text-gray-800">Soc un Modal</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <p class="text-gray-600 text-sm mb-6">Bloquejo el fons (l'he enfosquit mitjançant Z-index superior i opacitat) per obligar l'usuari a prestar atenció a aquesta finestra abans de continuar.</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeModal()" class="px-4 py-2 border border-gray-300 rounded text-gray-700 hover:bg-gray-50 text-sm font-medium transition">Cancel·lar</button>
+                <button onclick="closeModal(); showToast()" class="px-4 py-2 bg-blue-600 rounded text-white hover:bg-blue-700 text-sm font-medium transition">Entès</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESTRUCTURA TOAST (Es crea i es destrueix via JS) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3"></div>
+
+    <script>
+        // --- NAVEGACIÓ LATERAL ---
+        function showSection(sectionId, btn) {
+            // Amagar totes les seccions
+            document.querySelectorAll('.section-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Mostrar la seleccionada
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Actualitzar estils dels botons
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('bg-blue-600', 'text-white', 'font-medium');
+                el.classList.add('text-slate-300', 'hover:bg-slate-800');
+            });
+            btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+            btn.classList.add('bg-blue-600', 'text-white', 'font-medium');
+        }
+
+        // --- FUNCIONALITAT TABS ---
+        function switchTab(tabId) {
+            // Amagar continguts
+            document.getElementById('tab1').classList.add('hidden');
+            document.getElementById('tab2').classList.add('hidden');
+            // Reset estils botons
+            document.getElementById('btn-tab1').className = "flex-1 py-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 bg-white";
+            document.getElementById('btn-tab2').className = "flex-1 py-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700 bg-white";
+            
+            // Mostrar actiu
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).className = "flex-1 py-2 text-sm font-medium border-b-2 border-blue-600 text-blue-600 bg-white";
+        }
+
+        // --- FUNCIONALITAT MODAL ---
+        function openModal() {
+            const modal = document.getElementById('demo-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+        }
+        function closeModal() {
+            const modal = document.getElementById('demo-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            content.classList.add('scale-95');
+        }
+
+        // --- FUNCIONALITAT TOAST (Alertes asíncrones) ---
+        function showToast() {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-800 text-white px-4 py-3 rounded shadow-lg flex items-center gap-3 toast-enter text-sm font-medium border-l-4 border-green-500';
+            toast.innerHTML = '<i class="fa-solid fa-check-circle text-green-400"></i> Acció completada amb èxit.';
+            
+            container.appendChild(toast);
+            
+            // Autodestrucció als 3 segons
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => toast.remove(), 300); // Esperar animació css
+            }, 3000);
+        }
+
+        // --- FUNCIONALITAT Z-INDEX ---
+        let currentMaxZIndex = 50;
+        function bringToFront(element) {
+            currentMaxZIndex += 10;
+            element.style.zIndex = currentMaxZIndex;
+        }
+
+        // --- FUNCIONALITAT STATE (Reactiu) ---
+        function updateState(val) {
+            const out = document.getElementById('state-output');
+            out.innerText = val ? val : "";
+        }
+
+        // --- FUNCIONALITAT PAN & ZOOM ---
+        let zoomLvl = 1;
+        let panX = 0;
+        let panY = 0;
+        function updateTransform() {
+            const el = document.getElementById('pan-element');
+            el.style.transform = `scale(${zoomLvl}) translate(${panX}px, ${panY}px)`;
+        }
+        function modZoom(val) {
+            zoomLvl = Math.max(0.5, Math.min(2, zoomLvl + val));
+            updateTransform();
+        }
+        function modPan(x, y) {
+            // Dividim per zoomLvl perquè el translate actua dins del contenidor escalat
+            panX += x / zoomLvl;
+            panY += y / zoomLvl;
+            updateTransform();
+        }
+
+        // --- FUNCIONALITAT SIDE PANEL ---
+        function toggleSidePanel() {
+            const drawer = document.getElementById('demo-drawer');
+            const overlay = document.getElementById('demo-drawer-overlay');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // --- FUNCIONALITAT DRAG & DROP ---
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            if (ev.target.id === 'dropzone1' || ev.target.id === 'dropzone2') {
+                ev.target.appendChild(document.getElementById(data));
+            } else if (ev.target.parentElement.id === 'dropzone1' || ev.target.parentElement.id === 'dropzone2') {
+                ev.target.parentElement.appendChild(document.getElementById(data));
+            }
+        }
+
+        // --- FUNCIONALITAT CANVAS ---
+        function initCanvas() {
+            const canvas = document.getElementById('myCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            let isDrawing = false;
+            
+            if (!canvas) return;
+
+            function getMousePos(evt) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: (evt.clientX || evt.touches?.[0]?.clientX) - rect.left,
+                    y: (evt.clientY || evt.touches?.[0]?.clientY) - rect.top
+                };
+            }
+
+            function startDrawing(e) {
+                isDrawing = true;
+                const pos = getMousePos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                const pos = getMousePos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }
+
+            function stopDrawing() {
+                isDrawing = false;
+            }
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e); }, {passive: false});
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); }, {passive: false});
+            canvas.addEventListener('touchend', stopDrawing);
+
+            window.clearCanvas = function() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            };
+        }
+        initCanvas();
+
+        // --- FUNCIONALITAT MOUSE INTERACTION (CURSOR FX) ---
+        function initMouseGrid() {
+            const gridContainer = document.getElementById('mouse-grid');
+            if (!gridContainer) return;
+            const cols = 15;
+            const rows = 10;
+            
+            for(let i=0; i<rows*cols; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'w-1.5 h-1.5 bg-blue-500/30 rounded-full absolute transition-all duration-75 pointer-events-none';
+                
+                const pctX = (100 / cols * (i % cols)) + (100 / cols / 2);
+                const pctY = (100 / rows * Math.floor(i / cols)) + (100 / rows / 2);
+                
+                dot.style.left = `calc(${pctX}% - 3px)`;
+                dot.style.top = `calc(${pctY}% - 3px)`;
+                
+                dot.dataset.origX = pctX;
+                dot.dataset.origY = pctY;
+                gridContainer.appendChild(dot);
+            }
+        }
+
+        window.handleMouseGrid = function(e) {
+            const gridContainer = document.getElementById('mouse-grid');
+            if (!gridContainer) return;
+            const rect = gridContainer.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            const width = rect.width;
+            const height = rect.height;
+
+            Array.from(gridContainer.children).forEach(dot => {
+                const origX = parseFloat(dot.dataset.origX) / 100 * width;
+                const origY = parseFloat(dot.dataset.origY) / 100 * height;
+                
+                const dx = mouseX - origX;
+                const dy = mouseY - origY;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                
+                if (dist < 60) {
+                    const force = (60 - dist) / 60;
+                    dot.style.transform = `translate(${-dx * force * 0.5}px, ${-dy * force * 0.5}px) scale(${1 + force * 2})`;
+                    dot.style.backgroundColor = `rgba(59, 130, 246, ${0.3 + force})`;
+                } else {
+                    dot.style.transform = 'translate(0px, 0px) scale(1)';
+                    dot.style.backgroundColor = 'rgba(59, 130, 246, 0.3)';
+                }
+            });
+        };
+
+        window.resetMouseGrid = function() {
+            const gridContainer = document.getElementById('mouse-grid');
+            if (!gridContainer) return;
+            Array.from(gridContainer.children).forEach(dot => {
+                dot.style.transform = 'translate(0px, 0px) scale(1)';
+                dot.style.backgroundColor = 'rgba(59, 130, 246, 0.3)';
+            });
+        };
+        initMouseGrid();
+    </script>
+</body>
+</html>
